@@ -1,3 +1,4 @@
+import tkinter as tk
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -20,10 +21,20 @@ def main():
     rclpy.init()
     robot = SterowanieRobotem()
 
+    okno = tk.Tk()
+    okno.title('Sterowanie robotem')
+    okno.geometry('400x300')
+    okno.resizable(False, False)
+
+    pole = tk.Canvas(okno, width=400, height=300, bg='white')
+    pole.pack()
+
+    pole.create_line(0, 150, 400, 150)
+    pole.create_text(200, 75, text='Jazda do przodu')
+    pole.create_text(200, 225, text='Jazda do tylu')
+
     try:
-        rclpy.spin(robot)
-    except KeyboardInterrupt:
-        pass
+        okno.mainloop()
     finally:
         robot.destroy_node()
         rclpy.try_shutdown()
