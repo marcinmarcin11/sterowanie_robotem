@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+	'sterowanie_mysza = sterowanie_robotem.sterowanie_mysza:main'
         ],
     },
 )
