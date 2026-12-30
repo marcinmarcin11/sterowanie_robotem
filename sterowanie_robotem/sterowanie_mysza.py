@@ -10,6 +10,10 @@ class SterowanieRobotem(Node):
         super().__init__('sterowanie_mysza')
         self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.get_logger().info('Start programu')
+
+        self.declare_parameter('predkosc_jazdy', 0.15)
+        self.predkosc_jazdy = self.get_parameter('predkosc_jazdy').value
+
         self.predkosc = 0.0
 
     def ustaw_predkosc(self, predkosc):
@@ -19,9 +23,9 @@ class SterowanieRobotem(Node):
 
     def klikniecie(self, event):
         if event.y < 150:
-            self.predkosc = 0.15
+            self.predkosc = self.predkosc_jazdy
         elif event.y > 150:
-            self.predkosc = -0.15
+            self.predkosc = -self.predkosc_jazdy
         else:
             self.predkosc = 0.0
 
@@ -69,3 +73,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    
